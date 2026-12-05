@@ -1,10 +1,9 @@
 # Agent guide: tracheainc.com
 
-## Hosting status (5 December 2026)
+## Hosting
 
-- **Live `tracheainc.com` still runs on Hostinger Horizons.** Publishing this folder does not change it yet.
-- **Test site:** `social-royalblue-llama-84.hostingersite.com` (ordinary web hosting, Node.js). Search engines are told not to index it.
-- The domain moves only after the owner approves the test site. When it has moved, update this section.
+- `tracheainc.com` runs on Hostinger web hosting as a Node.js app (moved from Horizons on 5 December 2026; the Horizons site was deleted).
+- Test site: `social-royalblue-llama-84.hostingersite.com`, same code, hidden from Google.
 
 ## Where to change things
 
@@ -25,12 +24,13 @@
 
 A git push does **not** publish. `npm run build` must pass, then remove `build/` and `.react-router/` and deploy this folder with the Hostinger MCP tool `hosting_deploy`: type `nodejs`, appType `express`, nodeVersion 22, packageManager `npm`, buildScript `build`, entryFile `server.js`, rootDirectory `.`, and a short `message`. Poll `hosting_get-deployment` until completed, then check the live pages.
 
-Domain: the test site above until the move is done, `tracheainc.com` afterwards. Confirm the domain with the owner before deploying to a site that has content.
+Domain: `tracheainc.com`. Show large changes on the test site first and get the owner's approval.
 
 Check after publishing: `/`, `/robots.txt`, `/sitemap.xml`, `/api/health`; desktop and 375px wide.
 
 ## Cautions
 
 - Email for the domain uses Hostinger MX records. Do not change DNS mail records.
+- The DNS zone also serves the `llm-api` and `gymverse-api` subdomains on another server. Never reset DNS.
 - Give a replaced image a new file name; static files are cached.
 - The Horizons visual editor and its tooling were removed from this repository. The original export is the first commit.
