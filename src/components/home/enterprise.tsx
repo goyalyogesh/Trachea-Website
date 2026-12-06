@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { enterpriseCapabilities, enterpriseFlow, engagementModels } from '@/data/enterprise';
+import { BookCall } from '@/components/shared/book-call';
 import { track } from '@/lib/analytics';
 
 export function Enterprise() {
@@ -24,6 +25,7 @@ export function Enterprise() {
       </div>
       <div className="enterprise-cta">
         <Link className="button primary" to="/?enquiry=Enterprise%20consultation#contact" onClick={() => track('click_enterprise_cta', { place: 'enterprise_section' })}>Book an enterprise consultation <ArrowRight size={18} /></Link>
+        <BookCall place="enterprise_section" />
       </div>
     </section>
   );

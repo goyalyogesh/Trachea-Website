@@ -1,3 +1,4 @@
+import { posts } from '@/data/blog';
 import { services } from '@/data/services';
 import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
@@ -9,7 +10,7 @@ type SitemapEntry = {
 
 // Update when page content changes.
 const SITE_UPDATED = '2026-12-06';
-const STATIC_PATHS = ['/', ...services.map(service => `/services/${service.slug}`), '/privacy'];
+const STATIC_PATHS = ['/', ...services.map(service => `/services/${service.slug}`), '/blog', ...posts.map(post => `/blog/${post.slug}`), '/privacy'];
 
 function escapeXml(value: string): string {
 	return value

@@ -1,5 +1,7 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Link } from 'react-router';
+import { site } from '@/constants/site';
+import { telHref } from '@/lib/contact-links';
 import { useDisclosure } from '@/hooks/use-disclosure';
 
 const links = [
@@ -7,6 +9,7 @@ const links = [
   { to: '/#enterprise', label: 'Enterprise' },
   { to: '/#work', label: 'Our work' },
   { to: '/#process', label: 'Our approach' },
+  { to: '/blog', label: 'Insights' },
   { to: '/#faq', label: 'FAQ' },
 ];
 
@@ -22,6 +25,7 @@ export function SiteHeader() {
       {menu.isOpen && (
         <nav className="mobile-nav" {...menu.panelProps} aria-label="Mobile navigation">
           {links.map(link => <Link key={link.to} to={link.to} onClick={menu.close}>{link.label}</Link>)}
+          <a href={telHref(site.phone)}>Call {site.phone}</a>
           <Link to="/#contact" onClick={menu.close}>Let’s talk <ArrowUpRight size={18} /></Link>
         </nav>
       )}

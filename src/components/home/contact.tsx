@@ -5,7 +5,8 @@ import { Link, useSearchParams } from 'react-router';
 import { site } from '@/constants/site';
 import { services } from '@/data/services';
 import { useHydrated } from '@/hooks/use-hydrated';
-import { mailtoHref, whatsappUrl } from '@/lib/contact-links';
+import { BookCall } from '@/components/shared/book-call';
+import { mailtoHref, telHref, whatsappUrl } from '@/lib/contact-links';
 
 // Nothing is sent to a server: the visitor's own WhatsApp or email app opens with the message filled in.
 function send(event: FormEvent<HTMLFormElement>) {
@@ -45,10 +46,12 @@ export function Contact({ service }: { service?: string }) {
         <p>Small business or enterprise team, tell us what you need. No perfect brief required. For larger projects we can set up a discovery call and sign an NDA first.</p>
         <ul className="contact-details">
           <li>WhatsApp: <a href={whatsappUrl({ phone: site.whatsapp })} target="_blank" rel="noreferrer">{site.whatsapp}</a></li>
+          <li>Phone: <a href={telHref(site.phone)} onClick={() => track('click_phone', { place: 'contact' })}>{site.phone}</a></li>
           <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li>Hours: {site.hours}</li>
           <li>Serving {site.area}</li>
         </ul>
+        <BookCall place="contact" />
       </div>
       <form className="contact-form" onSubmit={send}>
         <label>Your name<input name="name" required autoComplete="name" /></label>

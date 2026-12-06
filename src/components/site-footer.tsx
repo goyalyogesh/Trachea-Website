@@ -3,7 +3,7 @@ import { MessageCircle } from 'lucide-react';
 import { Link } from 'react-router';
 import { site } from '@/constants/site';
 import { services } from '@/data/services';
-import { whatsappUrl } from '@/lib/contact-links';
+import { telHref, whatsappUrl } from '@/lib/contact-links';
 import { openCookiePreferences } from '@/lib/cookie-consent';
 
 export function SiteFooter() {
@@ -17,7 +17,9 @@ export function SiteFooter() {
         <nav aria-label="Services">{services.map(service => <Link key={service.slug} to={`/services/${service.slug}`}>{service.name}</Link>)}</nav>
         <nav aria-label="Contact">
           <a href={whatsappUrl({ phone: site.whatsapp })} target="_blank" rel="noreferrer" onClick={() => track('click_whatsapp', { place: 'footer' })}>WhatsApp {site.whatsapp}</a>
+          <a href={telHref(site.phone)}>Call {site.phone}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+          <Link to="/blog">Insights</Link>
           <Link to="/privacy">Privacy policy</Link>
           {site.analyticsId && <button type="button" className="link-button" onClick={openCookiePreferences}>Cookie settings</button>}
         </nav>

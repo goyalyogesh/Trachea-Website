@@ -380,3 +380,25 @@ img { max-width: 100%; display: block; }
   .audience-grid, .capability-grid, .engagement-grid, .scenarios > div, .form-row { grid-template-columns: 1fr; }
   .audience { padding: 24px; }
 }
+
+/* Blog and call booking */
+.enterprise-cta { flex-wrap: wrap; gap: 12px; }
+.contact-copy .book-call { margin-top: 18px; border-color: white; color: white; }
+.contact-copy .book-call:hover { background: white; color: var(--ink); }
+.post-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1000px; display: grid; gap: 20px; }
+.post-list a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; border: 1px solid var(--line); border-radius: 22px; }
+.post-list a:hover { transform: translateY(-3px); border-color: var(--cobalt); }
+.post-list h2 { font-size: 26px; }
+.post-list small, .article-meta { color: var(--text); font-size: 14px; }
+.article { max-width: 760px; }
+.article > .work-tag { margin: 8px 0 14px; }
+.article .article-intro { font-size: 20px; line-height: 1.6; color: var(--ink); margin: 18px 0 8px; }
+.article section p, .article section li { line-height: 1.8; }
+.article section ul { padding-left: 22px; }
+.article-more ul { padding-left: 20px; }
+.article { display: flex; flex-direction: column; align-items: flex-start; }
+.article section { width: 100%; }
+.article section p { margin: 0 0 14px; color: var(--ink); }
+.article section ul, .article-more ul { list-style: disc; margin: 0 0 14px; padding-left: 22px; }
+.article section li, .article-more li { margin-bottom: 8px; color: var(--ink); }
+.article h1 { margin-bottom: 6px; }
