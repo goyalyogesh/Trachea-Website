@@ -7,6 +7,8 @@ type SitemapEntry = {
 	lastmod?: string;
 };
 
+// Update when page content changes.
+const SITE_UPDATED = '2026-12-06';
 const STATIC_PATHS = ['/', ...services.map(service => `/services/${service.slug}`), '/privacy'];
 
 function escapeXml(value: string): string {
@@ -50,7 +52,7 @@ async function getDynamicEntries(): Promise<SitemapEntry[]> {
 export async function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
 	const entries: SitemapEntry[] = [
-		...STATIC_PATHS.map(path => ({ path })),
+		...STATIC_PATHS.map(path => ({ path, lastmod: SITE_UPDATED })),
 		...(await getDynamicEntries()),
 	];
 

@@ -13,9 +13,9 @@ export default function PrivacyPage() {
   return (
     <main className="section legal">
       <h1>Privacy policy</h1>
-      <p>Last updated 5 December 2026.</p>
+      <p>Last updated 6 December 2026.</p>
       <h2>This website</h2>
-      <p>tracheainc.com has no user accounts and we do not add advertising or analytics trackers. The enquiry form does not send anything to our server: it opens your own WhatsApp or email app with your message filled in, and nothing reaches us until you press send there.</p>
+      <p>tracheainc.com has no user accounts and we do not add advertising trackers. {site.analyticsId ? 'If you allow it, Google Analytics counts visits and button clicks, such as which page you read and whether you open WhatsApp or email, and sets cookies in your browser. If you decline, it does not run. You can change this with Cookie settings in the footer.' : 'We do not use analytics.'} The enquiry form does not send anything to our server: it opens your own WhatsApp or email app with your message filled in, and nothing reaches us until you press send there.</p>
       <h2>Other services involved</h2>
       <p>Our hosting provider, Hostinger, keeps standard server logs such as IP address, browser type and time of request, and may run security checks in your browser. Fonts load from Google Fonts, so Google receives your IP address. If you use WhatsApp or email, those providers handle your message under their own policies.</p>
       <h2>When you contact us</h2>

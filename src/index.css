@@ -235,3 +235,10 @@ img { max-width: 100%; display: block; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } a, button { transition: none; } }
 .image-note { display: block; margin-top: 46px; text-align: center; font-size: 12px; color: var(--text); }
+
+.link-button { padding: 0; min-height: 34px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.link-button:hover { color: var(--marigold); }
+.consent { position: fixed; left: 18px; right: 18px; bottom: 18px; z-index: 40; max-width: 560px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px; background: white; box-shadow: 0 0 0 2px var(--ink), 0 18px 40px rgb(18 26 51 / .3); }
+.consent p { flex: 1 1 260px; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.consent div { display: flex; gap: 10px; }
+.consent .button { min-height: 44px; padding: 0 20px; font-family: inherit; }

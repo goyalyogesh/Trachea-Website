@@ -1,3 +1,4 @@
+import { track } from '@/lib/analytics';
 import { ArrowUpRight } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router';
@@ -18,6 +19,8 @@ function send(event: FormEvent<HTMLFormElement>) {
     '',
     String(data.get('message')),
   ].filter((line, index) => line || index === 3).join('\n');
+
+  track('generate_lead', { method: channel === 'email' ? 'email' : 'whatsapp', service: String(data.get('service')) });
 
   if (channel === 'email') {
     window.location.href = mailtoHref({ email: site.email, subject: `Enquiry: ${data.get('service')}`, body: text });

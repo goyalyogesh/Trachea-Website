@@ -69,6 +69,8 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 		{ property: 'og:title', content: input.title },
 		{ property: 'og:description', content: input.description },
 		{ property: 'og:type', content: input.type ?? 'website' },
+		{ property: 'og:site_name', content: 'Trachea' },
+		{ property: 'og:locale', content: 'en_CA' },
 		{ name: 'twitter:card', content: imageUrl ? 'summary_large_image' : 'summary' },
 		{ name: 'twitter:title', content: input.title },
 		{ name: 'twitter:description', content: input.description },
@@ -79,7 +81,7 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 	}
 
 	if (imageUrl) {
-		tags.push({ property: 'og:image', content: imageUrl }, { name: 'twitter:image', content: imageUrl });
+		tags.push({ property: 'og:image', content: imageUrl }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }, { property: 'og:image:alt', content: 'Trachea: websites, apps and AI for small businesses' }, { name: 'twitter:image', content: imageUrl });
 	}
 
 	if (input.noindex) {

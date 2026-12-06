@@ -7,7 +7,7 @@ import { ServiceArt } from '@/components/shared/service-art';
 import { ServiceIcon } from '@/components/shared/service-icon';
 import { site } from '@/constants/site';
 import { findService, services } from '@/data/services';
-import { seo } from '@/lib/seo';
+import { seo, siteOriginFrom } from '@/lib/seo';
 
 export function loader({ params }: Route.LoaderArgs) {
   if (!findService(params.slug)) {
@@ -21,14 +21,17 @@ export function meta({ matches, location, params }: Route.MetaArgs) {
   const service = findService(params.slug);
 
   if (!service) {
-    return [{ title: 'Page not found — Trachea' }];
+    return [{ title: 'Page not found — Trachea' }, { name: 'robots', content: 'noindex' }];
   }
 
   return seo({ matches, location }, {
     title: `${service.name} for small businesses — Trachea`,
     description: `${service.summary} Serving ${site.area}.`,
     image: site.shareImage,
-    jsonLd: { '@context': 'https://schema.org', '@type': 'Service', name: service.name, description: service.summary, provider: { '@type': 'Organization', name: site.name }, areaServed: ['CA', 'US'] },
+    jsonLd: [
+      { '@context': 'https://schema.org', '@type': 'Service', name: service.name, serviceType: service.name, description: `${service.summary} ${service.intro}`, url: `${siteOriginFrom(matches)}/services/${service.slug}`, provider: { '@id': `${siteOriginFrom(matches)}/#business`, '@type': 'ProfessionalService', name: site.name }, areaServed: [{ '@type': 'Country', name: 'Canada' }, { '@type': 'Country', name: 'United States' }] },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: siteOriginFrom(matches) + '/' }, { '@type': 'ListItem', position: 2, name: service.name, item: `${siteOriginFrom(matches)}/services/${service.slug}` }] },
+    ],
   });
 }
 
