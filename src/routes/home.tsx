@@ -1,25 +1,32 @@
 import type { Route } from './+types/home';
-import { seo, siteOriginFrom } from '@/lib/seo';
-import { site } from '@/constants/site';
-import { Hero } from '@/components/home/hero';
-import { Services } from '@/components/home/services';
-import { AiSolutions } from '@/components/home/ai-solutions';
-import { Process } from '@/components/home/process';
 import { Contact } from '@/components/home/contact';
+import { Hero } from '@/components/home/hero';
+import { Industries } from '@/components/home/industries';
+import { Process } from '@/components/home/process';
+import { Services } from '@/components/home/services';
+import { WhatsappDemo } from '@/components/home/whatsapp-demo';
+import { Work } from '@/components/home/work';
+import { Faq } from '@/components/shared/faq';
+import { site } from '@/constants/site';
+import { faqs } from '@/data/faq';
+import { seo, siteOriginFrom } from '@/lib/seo';
 
 export function meta({ matches, location }: Route.MetaArgs) {
   const origin = siteOriginFrom(matches);
+  const description = 'Websites, mobile apps, web apps, AI and WhatsApp integration and ad clips for small businesses in Canada and the United States.';
+
   return seo({ matches, location }, {
-    title: 'Trachea — Websites, Apps & AI-Powered Solutions',
-    description: 'Trachea turns ambitious ideas into websites, custom applications, and practical AI-powered solutions. A software consulting partner for your next build.',
+    title: 'Trachea — Websites, Apps & AI for Small Businesses',
+    description,
     image: site.shareImage,
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Trachea', url: origin },
-      { '@context': 'https://schema.org', '@type': 'Organization', name: 'Trachea', url: origin, description: 'Software consulting for websites, custom applications, and AI-powered business solutions.' },
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: origin },
+      { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: origin, description, email: site.email, telephone: site.whatsapp, areaServed: ['CA', 'US'] },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(item => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) },
     ],
   });
 }
 
 export default function HomePage() {
-  return <main><Hero /><Services /><AiSolutions /><Process /><Contact /></main>;
+  return <main><Hero /><Services /><Industries /><WhatsappDemo /><Work /><Process /><Faq /><Contact /></main>;
 }

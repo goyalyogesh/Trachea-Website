@@ -1,6 +1,27 @@
-import { ArrowUpRight, Braces, Globe2, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router';
+import { ServiceArt } from '@/components/shared/service-art';
+import { ServiceIcon } from '@/components/shared/service-icon';
 import { services } from '@/data/services';
 
 export function Services() {
-  return <section className="section services" id="services"><span className="edge-label">01 / CAPABILITIES</span><div className="section-heading"><div><span className="eyebrow">WHAT WE DO</span><h2>Built to move<br />your business <em>forward.</em></h2></div><p>From your first digital presence to your next intelligent platform, we bring design, engineering, and business thinking together.</p></div><div className="service-grid">{services.map(service => <article className="service-item" key={service.number}><div className="service-top"><span className="mono">/ {service.number}</span>{service.type === 'web' ? <Globe2 strokeWidth={1.3} size={31} /> : service.type === 'app' ? <Braces strokeWidth={1.3} size={31} /> : <Sparkles strokeWidth={1.3} size={31} />}</div><h3>{service.title}</h3><p>{service.description}</p><ul className="service-tags">{service.tags.map(tag => <li key={tag}>{tag}</li>)}</ul><a href={service.type === 'ai' ? '#ai' : `mailto:hello@tracheainc.com?subject=${encodeURIComponent(service.type === 'web' ? 'Let’s build a website' : 'Let’s build an application')}`} className="text-link">{service.type === 'ai' ? 'Explore AI solutions' : 'Let’s build it'}<ArrowUpRight size={18} /></a></article>)}</div></section>;
+  return (
+    <section className="section services" id="services">
+      <div className="section-heading">
+        <h2>Everything your business needs, in one place</h2>
+        <p>Pick a service to see what is included.</p>
+      </div>
+      <div className="service-grid">
+        {services.map(service => (
+          <Link to={`/services/${service.slug}`} className={`service-card tone-${service.icon}`} key={service.slug}>
+            <span className="service-icon"><ServiceIcon name={service.icon} size={26} /></span>
+            <h3>{service.name}</h3>
+            <p>{service.summary}</p>
+            <ServiceArt name={service.icon} />
+            <span className="service-more">See what’s included <ArrowRight size={17} /></span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
 }

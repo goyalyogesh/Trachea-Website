@@ -9,16 +9,22 @@
 
 | What | Where |
 |---|---|
-| Name, email, hero and share images | `src/constants/site.ts`, `public/images/` |
-| Services, AI solutions, process text | `src/data/services.ts` |
+| Name, email and share image | `src/constants/site.ts`, `public/images/` |
+| Services (cards and service pages), AI solutions, process text | `src/data/services.ts` |
+| FAQ | `src/data/faq.ts` |
+| WhatsApp number, email, hours, service area | `src/constants/site.ts` |
+| Client work | `src/components/home/work.tsx` |
+| Privacy policy | `src/routes/privacy.tsx` |
 | Page sections | `src/components/home/` |
 | Header, footer | `src/components/site-header.tsx`, `site-footer.tsx` |
-| Styles | `src/index.css` |
+| Styles and colours | `src/index.css` |
+| Business types | `src/data/industries.ts` |
+| Photos (AI-generated illustrations, not clients) | `public/images/people/` |
 | Title and description | `src/routes/home.tsx` |
 | Sitemap, robots | `src/routes/sitemap.xml.ts`, `robots.txt.ts` |
 | Production server | `server.js` |
 
-`hello@tracheainc.com` is also written directly in `services.tsx` and `ai-solutions.tsx`.
+`hello@tracheainc.com` is also written directly in `ai-solutions.tsx`. The enquiry form opens WhatsApp or email on the visitor's device; no server receives it. Do not invent prices, results, testimonials or client work.
 
 ## Publishing
 

@@ -24,7 +24,7 @@ export const links: Route.LinksFunction = () => [
 	},
 	{
 		rel: 'stylesheet',
-		href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap',
+		href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap',
 	},
 ];
 
@@ -65,7 +65,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 				<Links />
 			</head>
 			<body suppressHydrationWarning>
-				<div id="root">{children}</div>
+				<div id="root"><span id="top" />{children}</div>
 				<ScrollRestoration />
 				<Scripts />
 			</body>
@@ -87,9 +87,14 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 	}
 
 	return (
-		<main>
-			<h1>{message}</h1>
-			<p>{details}</p>
-		</main>
+		<>
+			<SiteHeader />
+			<main className="section legal">
+				<h1>{message}</h1>
+				<p>{details}</p>
+				<p><a href="/">Go to the home page</a></p>
+			</main>
+			<SiteFooter />
+		</>
 	);
 }

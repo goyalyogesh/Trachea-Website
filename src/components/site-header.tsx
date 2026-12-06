@@ -1,15 +1,29 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Link } from 'react-router';
 import { useDisclosure } from '@/hooks/use-disclosure';
+
+const links = [
+  { to: '/#services', label: 'Services' },
+  { to: '/#work', label: 'Our work' },
+  { to: '/#process', label: 'Our approach' },
+  { to: '/#faq', label: 'FAQ' },
+];
 
 export function SiteHeader() {
   const menu = useDisclosure();
+
   return (
     <header className="site-header">
-      <a className="brand" href="/" aria-label="Trachea home"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>trachea<span className="brand-dot">.</span></a>
-      <nav className="desktop-nav" aria-label="Main navigation"><a href="#services">What we do</a><a href="#ai">AI solutions</a><a href="#process">Our approach</a></nav>
-      <a className="header-cta" href="#contact">Let’s talk <ArrowUpRight size={16} /></a>
+      <Link className="brand" to="/" aria-label="Trachea home"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>trachea<span className="brand-dot">.</span></Link>
+      <nav className="desktop-nav" aria-label="Main navigation">{links.map(link => <Link key={link.to} to={link.to}>{link.label}</Link>)}</nav>
+      <Link className="header-cta" to="/#contact">Let’s talk <ArrowUpRight size={16} /></Link>
       <button className="menu-toggle" {...menu.triggerProps} aria-label={menu.isOpen ? 'Close menu' : 'Open menu'}>{menu.isOpen ? <X /> : <Menu />}</button>
-      {menu.isOpen && <nav className="mobile-nav" {...menu.panelProps} aria-label="Mobile navigation"><a onClick={menu.close} href="#services">What we do</a><a onClick={menu.close} href="#ai">AI solutions</a><a onClick={menu.close} href="#process">Our approach</a><a onClick={menu.close} href="#contact">Let’s talk <ArrowUpRight size={18} /></a></nav>}
+      {menu.isOpen && (
+        <nav className="mobile-nav" {...menu.panelProps} aria-label="Mobile navigation">
+          {links.map(link => <Link key={link.to} to={link.to} onClick={menu.close}>{link.label}</Link>)}
+          <Link to="/#contact" onClick={menu.close}>Let’s talk <ArrowUpRight size={18} /></Link>
+        </nav>
+      )}
     </header>
   );
 }

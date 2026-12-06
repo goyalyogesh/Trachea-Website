@@ -1,3 +1,4 @@
+import { services } from '@/data/services';
 import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
 
@@ -6,7 +7,7 @@ type SitemapEntry = {
 	lastmod?: string;
 };
 
-const STATIC_PATHS = ['/'];
+const STATIC_PATHS = ['/', ...services.map(service => `/services/${service.slug}`), '/privacy'];
 
 function escapeXml(value: string): string {
 	return value
