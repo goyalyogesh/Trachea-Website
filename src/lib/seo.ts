@@ -81,7 +81,7 @@ export function seo({ matches, location }: SeoArgs, input: SeoInput): MetaDescri
 	}
 
 	if (imageUrl) {
-		tags.push({ property: 'og:image', content: imageUrl }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }, { property: 'og:image:alt', content: 'Trachea: websites, apps and AI for small businesses' }, { name: 'twitter:image', content: imageUrl });
+		tags.push({ property: 'og:image', content: imageUrl }, { property: 'og:image:width', content: '1200' }, { property: 'og:image:height', content: '630' }, { property: 'og:image:alt', content: 'Trachea: websites, apps and AI for businesses of every size' }, { name: 'twitter:image', content: imageUrl });
 	}
 
 	if (input.noindex) {

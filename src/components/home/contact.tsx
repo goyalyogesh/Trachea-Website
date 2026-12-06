@@ -1,7 +1,7 @@
 import { track } from '@/lib/analytics';
 import { ArrowUpRight } from 'lucide-react';
 import type { FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { site } from '@/constants/site';
 import { services } from '@/data/services';
 import { useHydrated } from '@/hooks/use-hydrated';
@@ -15,10 +15,12 @@ function send(event: FormEvent<HTMLFormElement>) {
   const text = [
     `Name: ${data.get('name')}`,
     data.get('business') ? `Business: ${data.get('business')}` : '',
+    data.get('size') ? `Company size: ${data.get('size')}` : '',
+    data.get('budget') ? `Budget: ${data.get('budget')}` : '',
     `Service: ${data.get('service')}`,
     '',
     String(data.get('message')),
-  ].filter((line, index) => line || index === 3).join('\n');
+  ].filter((line, index, lines) => line || lines[index - 1]).join('\n');
 
   track('generate_lead', { method: channel === 'email' ? 'email' : 'whatsapp', service: String(data.get('service')) });
 
@@ -32,12 +34,15 @@ function send(event: FormEvent<HTMLFormElement>) {
 
 export function Contact({ service }: { service?: string }) {
   const isHydrated = useHydrated();
+  const [params] = useSearchParams();
+  const enquiry = params.get('enquiry');
+  const defaultInterest = service ?? (enquiry === 'Enterprise consultation' ? enquiry : 'Not sure yet');
 
   return (
     <section className="contact-section" id="contact">
       <div className="contact-copy">
         <h2>Tell us about your business</h2>
-        <p>Tell us about your business and what you need. No perfect brief required.</p>
+        <p>Small business or enterprise team, tell us what you need. No perfect brief required. For larger projects we can set up a discovery call and sign an NDA first.</p>
         <ul className="contact-details">
           <li>WhatsApp: <a href={whatsappUrl({ phone: site.whatsapp })} target="_blank" rel="noreferrer">{site.whatsapp}</a></li>
           <li>Email: <a href={`mailto:${site.email}`}>{site.email}</a></li>
@@ -49,11 +54,34 @@ export function Contact({ service }: { service?: string }) {
         <label>Your name<input name="name" required autoComplete="name" /></label>
         <label>Business name or type<input name="business" autoComplete="organization" /></label>
         <label>I’m interested in
-          <select name="service" key={service} defaultValue={service ?? 'Not sure yet'}>
+          <select name="service" key={defaultInterest} defaultValue={defaultInterest}>
             {services.map(item => <option key={item.slug}>{item.name}</option>)}
+            <option>Enterprise consultation</option>
             <option>Not sure yet</option>
           </select>
         </label>
+        <div className="form-row">
+          <label>Company size
+            <select name="size" defaultValue="">
+              <option value="">Prefer not to say</option>
+              <option>Just me</option>
+              <option>2–10 people</option>
+              <option>11–50 people</option>
+              <option>51–250 people</option>
+              <option>251–1000 people</option>
+              <option>1000+ people</option>
+            </select>
+          </label>
+          <label>Budget (optional)
+            <select name="budget" defaultValue="">
+              <option value="">Not sure yet</option>
+              <option>Under $5,000</option>
+              <option>$5,000–$25,000</option>
+              <option>$25,000–$100,000</option>
+              <option>$100,000+</option>
+            </select>
+          </label>
+        </div>
         <label>What do you need?<textarea name="message" required rows={4} /></label>
         <div className="contact-actions">
           <button type="submit" value="whatsapp" className="button contact-button" disabled={!isHydrated}>Send on WhatsApp <ArrowUpRight size={18} /></button>

@@ -1,11 +1,12 @@
 import { ArrowUpRight, Gavel } from 'lucide-react';
+import { scenarios } from '@/data/enterprise';
 
 export function Work() {
   return (
     <section className="section" id="work">
       <div className="section-heading">
         <h2>Recent work</h2>
-        <p>More projects will be added here.</p>
+        <p>A recent project, and the kind of work we do for larger teams.</p>
       </div>
       <article className="work-card">
         <div className="work-copy">
@@ -26,6 +27,13 @@ export function Work() {
           <img src="/images/work/rsalaw.webp" width={1100} height={688} loading="lazy" alt="Home page of the RSA LAW website: a law office in Brampton with call and appointment buttons" />
         </a>
       </article>
+      <div className="scenarios">
+        <h3 className="subheading">What we build for larger teams</h3>
+        <p className="scenarios-note">Illustrative scenarios, not client results. Enterprise work is usually under NDA, so we share details in a conversation.</p>
+        <div>
+          {scenarios.map(item => <article key={item.title}><span className="work-tag">{item.tag}</span><h4>{item.title}</h4><p>{item.text}</p></article>)}
+        </div>
+      </div>
     </section>
   );
 }

@@ -4,5 +4,9 @@ export const faqs = [
   { question: 'I am not technical. Is that a problem?', answer: 'No. Tell us how your business works in your own words. No perfect brief required.' },
   { question: 'Will it work on phones?', answer: 'Yes. We design for phones first, then tablets and desktops.' },
   { question: 'Do you help after launch?', answer: 'Yes. We support deployment, handover and the next round of changes. Ongoing support is agreed with you.' },
-  { question: 'Where do you work?', answer: 'We work with small businesses across Canada and the United States.' },
+  { question: 'Do you work with large companies and enterprises?', answer: 'Yes. We build websites, apps, AI integrations, RAG assistants and custom platforms for businesses of every size, from startups to enterprises. For larger projects we start with discovery and architecture, then deliver in phases.' },
+  { question: 'What is RAG and how is it different from a chatbot?', answer: 'RAG (retrieval-augmented generation) lets an AI assistant look up your own documents and answer from them, with references. A generic chatbot answers from general knowledge and can make things up.' },
+  { question: 'Is our data safe when we use AI?', answer: 'We design around your privacy needs: access controls, logging, and deployment in your own environment where required. We sign an NDA before we see your data, and we do not train models on it without agreement.' },
+  { question: 'Can you work with our existing systems and security requirements?', answer: 'Yes. We integrate with CRMs, ERPs, identity providers and internal APIs, and we work with your security and compliance review.' },
+  { question: 'Where do you work?', answer: 'We work with businesses of every size across Canada and the United States.' },
 ];

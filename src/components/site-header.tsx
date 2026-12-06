@@ -4,6 +4,7 @@ import { useDisclosure } from '@/hooks/use-disclosure';
 
 const links = [
   { to: '/#services', label: 'Services' },
+  { to: '/#enterprise', label: 'Enterprise' },
   { to: '/#work', label: 'Our work' },
   { to: '/#process', label: 'Our approach' },
   { to: '/#faq', label: 'FAQ' },

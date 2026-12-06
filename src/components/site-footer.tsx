@@ -12,7 +12,7 @@ export function SiteFooter() {
       <div className="footer-top">
         <div>
           <Link to="/" className="brand">trachea<span className="brand-dot">.</span></Link>
-          <p>Websites, apps and AI for small businesses<br />in {site.area}.</p>
+          <p>Websites, apps and AI for businesses of every size<br />in {site.area}.</p>
         </div>
         <nav aria-label="Services">{services.map(service => <Link key={service.slug} to={`/services/${service.slug}`}>{service.name}</Link>)}</nav>
         <nav aria-label="Contact">

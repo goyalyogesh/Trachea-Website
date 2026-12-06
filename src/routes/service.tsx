@@ -25,11 +25,11 @@ export function meta({ matches, location, params }: Route.MetaArgs) {
   }
 
   return seo({ matches, location }, {
-    title: `${service.name} for small businesses — Trachea`,
-    description: `${service.summary} Serving ${site.area}.`,
+    title: service.seoTitle ?? `${service.name} — Trachea`,
+    description: `${service.summary} ${service.seoPhrase ? `${service.seoPhrase.charAt(0).toUpperCase()}${service.seoPhrase.slice(1)} in ${site.area}.` : `Serving businesses of every size in ${site.area}.`}`,
     image: site.shareImage,
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'Service', name: service.name, serviceType: service.name, description: `${service.summary} ${service.intro}`, url: `${siteOriginFrom(matches)}/services/${service.slug}`, provider: { '@id': `${siteOriginFrom(matches)}/#business`, '@type': 'ProfessionalService', name: site.name }, areaServed: [{ '@type': 'Country', name: 'Canada' }, { '@type': 'Country', name: 'United States' }] },
+      { '@context': 'https://schema.org', '@type': 'Service', name: service.name, serviceType: service.name, description: `${service.summary} ${service.intro}`, url: `${siteOriginFrom(matches)}/services/${service.slug}`, audience: { '@type': 'BusinessAudience', name: 'Small businesses and enterprises' }, provider: { '@id': `${siteOriginFrom(matches)}/#business`, '@type': 'ProfessionalService', name: site.name }, areaServed: [{ '@type': 'Country', name: 'Canada' }, { '@type': 'Country', name: 'United States' }] },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: siteOriginFrom(matches) + '/' }, { '@type': 'ListItem', position: 2, name: service.name, item: `${siteOriginFrom(matches)}/services/${service.slug}` }] },
     ],
   });
@@ -58,10 +58,11 @@ export default function ServicePage({ params }: Route.ComponentProps) {
         <div>
           <h2>What’s included</h2>
           <ul className="check-list">{service.included.map(item => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}</ul>
-          <p className="example"><strong>For example:</strong> {service.example}</p>
+          <p className="example"><strong>Small business example:</strong> {service.example}</p>
+          {service.enterpriseExample && <p className="example"><strong>Enterprise example:</strong> {service.enterpriseExample}</p>}
         </div>
       </section>
-      {service.icon === 'ai' && <AiSolutions />}
+      {['ai', 'rag', 'agents'].includes(service.icon) && <AiSolutions />}
       <nav className="section other-services" aria-label="Other services">
         <h2>Other services</h2>
         <div>{services.filter(item => item !== service).map(item => <Link key={item.slug} to={`/services/${item.slug}`}>{item.name}<ArrowUpRight size={15} /></Link>)}</div>

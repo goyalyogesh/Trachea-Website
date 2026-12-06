@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
-import { ArrowRight, CalendarCheck, MessageCircle, ShoppingBag, Star } from 'lucide-react';
+import { ArrowRight, Building2, CalendarCheck, MessageCircle, ShoppingBag, Star } from 'lucide-react';
+import { Link } from 'react-router';
 import { track } from '@/lib/analytics';
 import { site } from '@/constants/site';
 import { whatsappUrl } from '@/lib/contact-links';
@@ -15,10 +16,11 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <h1 id="hero-title">Websites and apps for the businesses on your street.</h1>
-        <p>We build websites, mobile apps, WhatsApp tools, AI helpers and ad clips for restaurants, trades, law offices and shops across Canada and the United States.</p>
+        <h1 id="hero-title">Websites, apps and AI for businesses of every size.</h1>
+        <p>From local shops to enterprise teams, we build websites, mobile and web apps, AI integrations, RAG knowledge assistants and custom software across Canada and the United States.</p>
         <div className="hero-actions">
           <a className="button primary" href="#contact">Start your project <ArrowRight size={18} /></a>
+          <Link className="button outline-button" to="/?enquiry=Enterprise%20consultation#contact" onClick={() => track('click_enterprise_cta', { place: 'hero' })}><Building2 size={18} /> Enterprise consultation</Link>
           <a className="button whatsapp" href={whatsappUrl({ phone: site.whatsapp })} target="_blank" rel="noreferrer" onClick={() => track('click_whatsapp', { place: 'hero' })}><MessageCircle size={18} /> Chat on WhatsApp</a>
         </div>
       </div>
