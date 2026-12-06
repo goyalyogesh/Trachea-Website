@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowRight, CalendarCheck, MessageCircle, ShoppingBag, Star } from 'lucide-react';
 import { track } from '@/lib/analytics';
 import { site } from '@/constants/site';
@@ -22,8 +23,8 @@ export function Hero() {
         </div>
       </div>
       <div className="storefronts">
-        {storefronts.map(({ image, alt, color, icon: Icon, note }) => (
-          <figure key={image} className={`storefront ${color}`}>
+        {storefronts.map(({ image, alt, color, icon: Icon, note }, index) => (
+          <figure key={image} className={`storefront ${color}`} style={{ '--n': index } as CSSProperties}>
             <img src={`/images/people/${image}.webp`} alt={alt} width={800} height={image === 'lawyer' ? 800 : 960} />
             <figcaption><Icon size={16} aria-hidden="true" /> {note}</figcaption>
           </figure>
