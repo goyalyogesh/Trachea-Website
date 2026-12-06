@@ -7,7 +7,8 @@ export function loadAnalytics(id: string) {
   if (!id || window.__gaLoaded) return;
   window.__gaLoaded = true;
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = function gtag(...args: unknown[]) { window.dataLayer!.push(args); };
+  // gtag.js only reads the `arguments` object, not an array, so this must not use rest parameters.
+  window.gtag = function gtag() { window.dataLayer!.push(arguments); };
   window.gtag('js', new Date());
   window.gtag('config', id);
   const script = document.createElement('script');
