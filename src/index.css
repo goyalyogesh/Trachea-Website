@@ -404,3 +404,4 @@ img { max-width: 100%; display: block; }
 .article h1 { margin-bottom: 6px; }
 /* Keep reading pages at a readable width: .section padding grows on wide screens and would squeeze the text. */
 .section.legal { width: 100%; padding-left: 24px; padding-right: 24px; }
+.work-card-second { margin-top: 28px; }
