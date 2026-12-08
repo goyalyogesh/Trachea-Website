@@ -5,6 +5,19 @@
 - `tracheainc.com` runs on Hostinger web hosting as a Node.js app (moved from Horizons on 5 December 2026; the Horizons site was deleted).
 - Test site: `social-royalblue-llama-84.hostingersite.com`, same code, hidden from Google.
 
+## DNS
+
+DNS is on **Cloudflare** since 8 December 2026 (nameservers `daisy.ns.cloudflare.com`, `merlin.ns.cloudflare.com`). The domain is registered at Hostinger. Change records in Cloudflare; edits to Hostinger's DNS zone have no effect. Do not switch the nameservers back: that takes the subdomains offline.
+
+| Records | Points to | Proxy |
+|---|---|---|
+| `@`, `www` | Hostinger CDN: `tracheainc.com.cdn.hstgr.net`, `www.tracheainc.com.cdn.hstgr.net` | DNS only |
+| `MX`, SPF, `hostingermail-*._domainkey`, `autodiscover`, `autoconfig`, `_dmarc` | Hostinger email | DNS only |
+| App and API subdomains (`llm-api`, `gymverse-api`, `aitutor-api`, `n8n`, ...) | the VPS (address is in Cloudflare; keep it out of this public repository) | Proxied |
+| `schoolreach` | Cloudflare | leave as is |
+
+Do not change the email records, and never reset DNS.
+
 ## Where to change things
 
 | What | Where |
@@ -36,7 +49,5 @@ Check after publishing: `/`, `/robots.txt`, `/sitemap.xml`, `/api/health`; deskt
 
 ## Cautions
 
-- Email for the domain uses Hostinger MX records. Do not change DNS mail records.
-- The DNS zone also serves the `llm-api` and `gymverse-api` subdomains on another server. Never reset DNS.
 - Give a replaced image a new file name; static files are cached.
 - The Horizons visual editor and its tooling were removed from this repository. The original export is the first commit.
