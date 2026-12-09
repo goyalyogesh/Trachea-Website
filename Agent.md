@@ -3,7 +3,6 @@
 ## Hosting
 
 - `tracheainc.com` runs on Hostinger web hosting as a Node.js app (moved from Horizons on 5 December 2026; the Horizons site was deleted).
-- Test site: `social-royalblue-llama-84.hostingersite.com`, same code, hidden from Google.
 
 ## DNS
 
@@ -43,7 +42,7 @@ Do not change the email records, and never reset DNS.
 
 A push to `main` on GitHub publishes. Hostinger is linked to `goyalyogesh/Trachea-Website` (branch `main`, set up 9 December 2026) and builds and deploys tracheainc.com on every push, using the build settings stored for the site (nodejs, appType `express`, Node 22, npm, buildScript `build`, outputDirectory `build`, entryFile `server.js`). Environment variables stay in hPanel.
 
-So: run `npm run build` locally first, and only push to `main` what is ready to go live. Large changes still go to the test site first (deploy a local folder there with `hosting_deploy`) and need the owner's approval before they are pushed. After a push, poll the Hostinger MCP tool `hosting_get-deployment` (domain `tracheainc.com`) until the build is completed, then check the live pages. A failed build leaves the previous version live; the failure comes back with its logs.
+So: run `npm run build` locally first, and only push to `main` what is ready to go live. There is no test site (removed 9 December 2026), so get the owner's approval before pushing large changes. After a push, poll the Hostinger MCP tool `hosting_get-deployment` (domain `tracheainc.com`) until the build is completed, then check the live pages. A failed build leaves the previous version live; the failure comes back with its logs.
 
 To deploy without pushing (rare), `hosting_deploy` with a local folder still works; the next push replaces it.
 
