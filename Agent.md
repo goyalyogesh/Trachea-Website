@@ -41,9 +41,11 @@ Do not change the email records, and never reset DNS.
 
 ## Publishing
 
-A git push does **not** publish. `npm run build` must pass, then remove `build/` and `.react-router/` and deploy this folder with the Hostinger MCP tool `hosting_deploy`: type `nodejs`, appType `express`, nodeVersion 22, packageManager `npm`, buildScript `build`, entryFile `server.js`, rootDirectory `.`, and a short `message`. Poll `hosting_get-deployment` until completed, then check the live pages.
+A push to `main` on GitHub publishes. Hostinger is linked to `goyalyogesh/Trachea-Website` (branch `main`, set up 9 December 2026) and builds and deploys tracheainc.com on every push, using the build settings stored for the site (nodejs, appType `express`, Node 22, npm, buildScript `build`, outputDirectory `build`, entryFile `server.js`). Environment variables stay in hPanel.
 
-Domain: `tracheainc.com`. Show large changes on the test site first and get the owner's approval.
+So: run `npm run build` locally first, and only push to `main` what is ready to go live. Large changes still go to the test site first (deploy a local folder there with `hosting_deploy`) and need the owner's approval before they are pushed. After a push, poll the Hostinger MCP tool `hosting_get-deployment` (domain `tracheainc.com`) until the build is completed, then check the live pages. A failed build leaves the previous version live; the failure comes back with its logs.
+
+To deploy without pushing (rare), `hosting_deploy` with a local folder still works; the next push replaces it.
 
 Check after publishing: `/`, `/robots.txt`, `/sitemap.xml`, `/api/health`; desktop and 375px wide.
 
